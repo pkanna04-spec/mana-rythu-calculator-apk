@@ -1,0 +1,27 @@
+
+name: Build Mana Rythu APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Bubblewrap
+        run: npm install -g @bubblewrap/cli
+
+      - name: Build Android APK
+        run: |
+          mkdir -p twa
+          cd twa
+          bubblewrap init --manifest https://candid-cat-7ec1d5.netlify.app/manifest.json --packageId app.netlify.candid_cat_7ec1d5.twa --appName "Mana Rythu Calculator" --launcherName "Mana Rythu Calculator" --host candid-cat-7ec1d5.netlify.app --startUrl "/" --themeColor "#ffffff" --backgroundColor "#ffffff" --iconUrl https://candid-cat-7ec1d5.netlify.app/icon-512.png --display standalone --orientation portrait --signingKeyPath android.keystore --signingKeyAlias manarythu
+          yes "" | bubblewrap build
