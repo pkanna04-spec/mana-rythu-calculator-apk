@@ -1,4 +1,4 @@
-name: Build Android APK 2
+name: Build Android APK
 
 on:
   push:
@@ -11,6 +11,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -37,4 +39,3 @@ jobs:
         with:
           name: Mana-Rythu-Calculator-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          
