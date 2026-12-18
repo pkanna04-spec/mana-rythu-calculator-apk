@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#172554">
+<title>Mana Rythu Calculator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#172033;font-family:Arial,"Noto Sans Telugu",sans-serif}header{background:#172554;color:white;padding:24px 12px;text-align:center}header h2{margin:0;font-size:25px}header p{margin:7px 0 0;color:#dbeafe;font-size:14px}main{max-width:700px;margin:auto;padding:15px}.page{display:none}.page.active{display:block}.home-title{text-align:center;margin:18px 0}.home-title h3{color:#172554;margin-bottom:6px}.home-title p{color:#64748b;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tile{border:0;border-radius:16px;padding:22px 9px;min-height:155px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;box-shadow:0 3px 10px #0000000a;cursor:pointer}.tile .emoji{font-size:38px}.tile strong{font-size:16px;color:#172554}.tile small{font-size:13px;color:#475569}.timeTile{background:#e0f2fe}.interestTile{background:#dcfce7}.cropTile{background:#fef3c7}.notesTile{background:#f3e8ff}.card{background:white;border-radius:13px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px #0000000a}h3{margin:0 0 14px;color:#172554}label{display:block;font-weight:bold;margin:13px 0 6px;font-size:14px}input,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:white;color:#172033}textarea{min-height:100px;resize:vertical}.btn{border:0;border-radius:8px;padding:12px 15px;background:#172554;color:white;font-weight:bold;font-size:15px;margin-top:12px;cursor:pointer}.btn.green{background:#15803d}.btn.red{background:#dc2626}.btn.light{background:#e2e8f0;color:#172554}.btn.full{width:100%}.back{background:#e2e8f0;color:#172554;margin-bottom:13px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:0}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px}.tab{border:0;border-radius:8px;padding:12px;background:#e2e8f0;color:#172554;font-weight:bold;font-size:15px}.tab.active{background:#172554;color:white}.timebox{background:#f1f5f9;border-radius:8px;padding:12px;margin:10px 0}.timehead{display:flex;justify-content:space-between;align-items:center;gap:10px}.timevalue{font-size:23px;font-weight:bold;color:#15803d;margin:8px 0}.editbtn{border:0;background:transparent;color:#172554;font-weight:bold;text-decoration:underline;cursor:pointer}.entry{border:1px solid #dbe3ee;border-radius:10px;padding:13px;margin-top:12px}.entry h4{margin:0 0 8px;color:#172554}.result{background:#eff6ff;border-radius:10px;padding:14px;margin-top:13px}.result strong{font-size:21px;color:#14532d}.muted{font-size:12px;color:#64748b}.note{border:1px solid #dbe3ee;border-radius:10px;padding:12px;margin-top:10px}.note img{max-width:100%;max-height:200px;object-fit:contain;border-radius:8px;margin-top:8px}footer{text-align:center;padding:20px;color:#64748b;font-size:12px}#printReport{display:none}@media print{body{background:white}header,footer,.no-print{display:none!important}main{padding:0}.page{display:none!important}#timePage{display:block!important}#timePage>*{display:none!important}#printReport{display:block!important}}
+</style>
+</head><link rel="manifest" href="./manifest.json">
+<body>
+<header><h2>🌾 Mana Rythu Calculator</h2><p>రైతుల కోసం సులభమైన లెక్కలు</p></header>
+<main>
+<section id="homePage" class="page active"><div class="home-title"><h3>Select Your Calculator</h3><p>మీకు కావాల్సిన లెక్కను ఎంచుకోండి</p></div><div class="grid">
+<button class="tile timeTile" onclick="showPage('timePage')"><span class="emoji">⏱️</span><strong>Time Calculator</strong><small>పని సమయం & సంపాదన</small></button>
+<button class="tile interestTile" onclick="showPage('interestPage')"><span class="emoji">💰</span><strong>Interest Calculator</strong><small>వడ్డీ లెక్కలు</small></button>
+<button class="tile cropTile" onclick="showPage('cropPage')"><span class="emoji">🌾</span><strong>Dhanyam Basthala Calculator</strong><small>ధాన్యం బస్తాల లెక్కలు</small></button>
+<button class="tile notesTile" onclick="showPage('notesPage')"><span class="emoji">📝</span><strong>Notes</strong><small>నోట్స్ & ఫోటోలు</small></button></div></section>
+
+<section id="timePage" class="page"><button class="btn back no-print" onclick="showPage('homePage')">← Home</button><div class="card no-print"><h3>Time Calculator</h3><label>తేదీ (Date)</label><input type="date" id="workDate">
+<div class="tabs"><button class="tab active" id="startStopTab" onclick="switchTimeTab('startStop')">Start & Stop</button><button class="tab" id="manualTab" onclick="switchTimeTab('manual')">Manual</button><button class="tab" id="counterTab" onclick="switchTimeTab('counter')">Time Counter</button></div>
+<div id="startStopPanel"><label>రైతు పేరు (Farmer Name) <span class="muted">- ఐచ్ఛికం (Optional)</span></label><input id="farmerName" placeholder="రైతు పేరు నమోదు చేయండి (ఐచ్ఛికం)">
+<div class="timebox"><div class="timehead"><b>ప్రారంభ సమయం (Start Time)</b><button class="editbtn" onclick="toggleEdit('startEdit')">Edit</button></div><div class="timevalue" id="startDisplay">--:-- --</div><input type="time" id="startEdit" style="display:none" onchange="changeCurrentTime('start',this.value)"><button class="btn green full" id="startBtn" onclick="startWork()">Start</button></div>
+<div class="timebox"><div class="timehead"><b>ముగింపు సమయం (Stop Time)</b><button class="editbtn" onclick="toggleEdit('stopEdit')">Edit</button></div><div class="timevalue" id="stopDisplay">--:-- --</div><input type="time" id="stopEdit" style="display:none" onchange="changeCurrentTime('stop',this.value)"><button class="btn green full" id="stopBtn" onclick="stopWork()" disabled>Stop</button></div>
+<div id="currentDuration" class="result" style="display:none"><div>పని సమయం (Work Time)</div><strong id="currentDurationText"></strong></div>
+<button class="btn full" id="addEntryBtn" onclick="addEntry()" style="display:none">+ Add Entry</button>
+<div id="entries"></div><button class="btn green full" onclick="endDay()">End Day</button>
+<button class="btn red full" onclick="resetDay()">Reset</button>
+<div id="daySummary" class="result" style="display:none"><div>Total Farmers</div><strong id="farmerCount"></strong><div style="margin-top:12px">Total Work Time</div><strong id="totalHours"></strong></div>
+<button class="btn full" id="downloadPdfBtn" onclick="printReport()" style="display:none">PDF Download</button></div>
+<div id="manualPanel" style="display:none"><label>గంటలు (Hours)</label><input type="number" id="manualHours" min="0" placeholder="గంటలు"><label>నిమిషాలు (Minutes)</label><input type="number" id="manualMinutes" min="0" max="59" placeholder="నిమిషాలు"><label>గంటకు కూలి (Amount per Hour ₹)</label><input type="number" id="hourRate" min="0" placeholder="₹ నమోదు చేయండి"><button class="btn full" onclick="calculateManual()">లెక్కించు (Calculate)</button><div class="result" id="manualResult" style="display:none"><div>పని సమయం (Work Duration)</div><strong id="manualDuration"></strong><div style="margin-top:10px">మొత్తం సంపాదన (Total Earnings)</div><strong id="manualTotal"></strong></div></div>
+<div id="counterPanel" style="display:none">
+<label>గంటలు (Hours)</label><input type="number" id="counterHours" min="0" step="1" placeholder="గంటలు">
+<label>నిమిషాలు (Minutes)</label><input type="number" id="counterMinutes" min="0" max="59" step="1" placeholder="నిమిషాలు">
+<button class="btn full" onclick="addCounterTime()">+ Add Time</button>
+<div id="counterEntries"></div>
+<div class="result" id="counterResult" style="display:none"><div>మొత్తం సమయం (Total Time)</div><strong id="counterTotal"></strong></div>
+<button class="btn red full" onclick="resetCounter()">Reset Counter</button>
+</div>
+</div><div id="printReport"></div></section>
+
+<section id="interestPage" class="page"><button class="btn back" onclick="showPage('homePage')">← Home</button><div class="card"><h3>Interest Calculator</h3><label>అసలు మొత్తం (Principal Amount ₹)</label><input type="number" id="principal" min="0" placeholder="ఉదా: 50000"><label>నెలకు ₹100కి వడ్డీ (Monthly Interest per ₹100)</label><input type="number" id="interestRate" min="0" step="0.01" placeholder="ఉదా: 2"><label>తీసుకున్న తేదీ (Loan Date)</label><input type="date" id="loanDate"><label>చెల్లింపు తేదీ (Payment Date)</label><input type="date" id="paymentDate"><button class="btn full" onclick="calculateInterest()">లెక్కించు (Calculate)</button><div class="result" id="interestResult" style="display:none"><div>కాల వ్యవధి (Duration)</div><strong id="interestDuration"></strong><p>అసలు మొత్తం (Principal): <b id="principalOut"></b></p><p>మొత్తం వడ్డీ (Total Interest): <b id="interestOut"></b></p><div>అసలు + వడ్డీ (Principal + Interest)</div><strong id="grandInterest"></strong></div><p class="muted">గమనిక: సాధారణ వడ్డీ లెక్కింపు. మిగిలిన రోజులకు 30 రోజుల నెల ఆధారంగా వడ్డీ లెక్కించబడుతుంది.</p></div></section>
+
+<section id="cropPage" class="page"><button class="btn back" onclick="showPage('homePage')">← Home</button><div class="card"><h3>Dhanyam Basthala Calculator</h3><label>మొత్తం బస్తాలు (Total Bags)</label><input type="number" id="bagCount" min="0" placeholder="బస్తాల సంఖ్య"><label>ఒక్కో బస్తా బరువు (Bag Weight in KG)</label><input type="number" id="bagWeight" min="0" step="0.01" placeholder="కిలోల్లో బరువు"><label>క్వింటాల్‌కు ధర (Price per Quintal ₹)</label><input type="number" id="quintalPrice" min="0" step="0.01" placeholder="₹ నమోదు చేయండి"><button class="btn full" onclick="calculateCrop()">లెక్కించు (Calculate)</button><div class="result" id="cropResult" style="display:none"><strong id="quintalsOut"></strong><div>మొత్తం క్వింటాళ్లు (Total Quintals)</div><div style="margin-top:12px">మొత్తం డబ్బు (Total Amount)</div><strong id="cropAmountOut"></strong></div></div></section>
+
+<section id="notesPage" class="page"><button class="btn back" onclick="showPage('homePage')">← Home</button><div class="card"><h3>Notes</h3><input type="hidden" id="noteId"><label>శీర్షిక (Title)</label><input id="noteTitle" placeholder="నోట్ పేరు"><label>తేదీ (Date)</label><input type="date" id="noteDate"><label>వివరాలు (Description)</label><textarea id="noteDescription" placeholder="మీ వివరాలు ఇక్కడ రాయండి..."></textarea><label>ఫోటో జోడించండి (Add Photo - Optional)</label><input type="file" id="notePhoto" accept="image/*"><img id="photoPreview" style="display:none;max-width:100%;max-height:180px;margin-top:10px;border-radius:8px"><button class="btn full" onclick="saveNote()">సేవ్ చేయండి (Save Note)</button><button class="btn light full" onclick="clearNoteForm()">కొత్త నోట్ (New Note)</button></div><div class="card"><h3>Saved Notes</h3><div id="notesList">ఇంకా నోట్స్ లేవు (No notes yet)</div></div></section>
+</main><footer>Mana Rythu Calculator</footer>
+<script>
+const $=id=>document.getElementById(id),money=n=>"₹"+Number(n).toLocaleString("en-IN",{maximumFractionDigits:2});
+let entries=JSON.parse(localStorage.getItem("mr_entries")||"[]"),notes=JSON.parse(localStorage.getItem("mr_notes")||"[]"),photoData="",current={name:"",start:"",stop:""},dayEnded=false;
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function dateLabel(value){if(!value)return "";const d=new Date(value+"T12:00:00");return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);if(id==='notesPage')renderNotes()}
+function currentPage(){return document.querySelector('.page.active')?.id||'homePage'}
+function showBackMessage(){let msg=$('backExitMessage');if(!msg){msg=document.createElement('div');msg.id='backExitMessage';msg.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#172554;color:white;padding:12px 18px;border-radius:24px;font-size:14px;z-index:9999;box-shadow:0 3px 12px #0003';document.body.appendChild(msg)}msg.textContent='మరొకసారి Back నొక్కితే App Exit అవుతుంది';clearTimeout(window.backMsgTimer);window.backMsgTimer=setTimeout(()=>msg.remove(),1800)}
+let lastBackPress=0;
+history.pushState({mrApp:true},'','#app');
+window.addEventListener('popstate',()=>{
+if(currentPage()!=='homePage'){
+showPage('homePage');
+history.pushState({mrApp:true},'','#app');
+lastBackPress=0;
+return
+}
+const now=Date.now();
+if(now-lastBackPress<2000){lastBackPress=0;return}
+lastBackPress=now;
+showBackMessage();
+history.pushState({mrApp:true},'','#app')
+});
+function timeNow(){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function formatTime(t){if(!t)return '--:-- --';let [h,m]=t.split(':').map(Number),ap=h>=12?'PM':'AM';h=h%12||12;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+' '+ap}
+function duration(a,b){if(!a||!b)return 0;let [sh,sm]=a.split(':').map(Number),[eh,em]=b.split(':').map(Number),x=sh*60+sm,y=eh*60+em;if(y<x)y+=1440;return y-x}
+function durationText(n){return Math.floor(n/60)+'h '+(n%60)+'m'}
+function saveEntries(){localStorage.setItem('mr_entries',JSON.stringify(entries))}
+function switchTimeTab(which){
+$('startStopPanel').style.display=which==='startStop'?'block':'none';
+$('manualPanel').style.display=which==='manual'?'block':'none';
+$('counterPanel').style.display=which==='counter'?'block':'none';
+$('startStopTab').classList.toggle('active',which==='startStop');
+$('manualTab').classList.toggle('active',which==='manual');
+$('counterTab').classList.toggle('active',which==='counter')
+}
+let counterTimes=[];
+function addCounterTime(){
+const h=$('counterHours').value,m=$('counterMinutes').value;
+if(h===''&&m===''){alert('గంటలు లేదా నిమిషాలు నమోదు చేయండి');return}
+const hours=Number(h||0),minutes=Number(m||0);
+if(!Number.isInteger(hours)||!Number.isInteger(minutes)||hours<0||minutes<0||minutes>59||hours+minutes===0){alert('సరైన సమయం నమోదు చేయండి');return}
+counterTimes.push(hours*60+minutes);
+$('counterHours').value='';$('counterMinutes').value='';
+renderCounter();$('counterHours').focus()
+}
+function renderCounter(){
+const total=counterTimes.reduce((sum,n)=>sum+n,0);
+$('counterEntries').innerHTML=counterTimes.map((n,i)=>`<div class="entry"><div class="timehead"><b>Time ${i+1}</b><button class="editbtn" onclick="removeCounterTime(${i})">Remove</button></div><div class="timevalue">${durationText(n)}</div></div>`).join('');
+$('counterResult').style.display=counterTimes.length?'block':'none';
+$('counterTotal').textContent=durationText(total)
+}
+function removeCounterTime(index){counterTimes.splice(index,1);renderCounter()}
+function resetCounter(){counterTimes=[];$('counterHours').value='';$('counterMinutes').value='';renderCounter()}
+function resetCurrent(){current={name:'',start:'',stop:''};$('farmerName').value='';$('startDisplay').textContent='--:-- --';$('stopDisplay').textContent='--:-- --';$('startEdit').value='';$('stopEdit').value='';$('startEdit').style.display='none';$('stopEdit').style.display='none';$('startBtn').disabled=false;$('stopBtn').disabled=true;$('currentDuration').style.display='none';$('addEntryBtn').style.display='none'}
+function startWork(){if(current.start){alert('ఈ రైతుకు Start ఇప్పటికే నమోదు అయింది');return}current.name=$('farmerName').value.trim();current.start=timeNow();$('startDisplay').textContent=formatTime(current.start);$('startEdit').value=current.start;$('startBtn').disabled=true;$('stopBtn').disabled=false}
+function stopWork(){if(!current.start){alert('ముందుగా Start నొక్కండి');return}if(current.stop){alert('Stop ఇప్పటికే నమోదు అయింది');return}current.stop=timeNow();$('stopDisplay').textContent=formatTime(current.stop);$('stopEdit').value=current.stop;$('stopBtn').disabled=true;$('currentDurationText').textContent=durationText(duration(current.start,current.stop));$('currentDuration').style.display='block';$('addEntryBtn').style.display='block'}
+function toggleEdit(id){const el=$(id);el.style.display=el.style.display==='none'?'block':'none'}
+function changeCurrentTime(field,value){if(!value)return;current[field]=value;if(field==='start'){$('startDisplay').textContent=formatTime(value);if(current.stop&&duration(current.start,current.stop)>=0)$('currentDurationText').textContent=durationText(duration(current.start,current.stop))}else{$('stopDisplay').textContent=formatTime(value);$('currentDurationText').textContent=durationText(duration(current.start,current.stop))}$('currentDuration').style.display=current.start&&current.stop?'block':'none'}
+function addEntry(){if(!current.start||!current.stop){alert('ముందుగా Start మరియు Stop నమోదు చేయండి');return}const date=$('workDate').value||today();entries.push({id:Date.now(),name:current.name,date,start:current.start,stop:current.stop});saveEntries();renderEntries();resetCurrent();$('farmerName').focus()}
+function renderEntries(){const date=$('workDate').value||today(),list=entries.filter(e=>e.date===date);$('entries').innerHTML=list.map((e,i)=>`<div class="entry"><h4>రైతు ${i+1}${e.name?' - '+escapeHTML(e.name):''}</h4><div>Start: <b>${formatTime(e.start)}</b></div><div>Stop: <b>${formatTime(e.stop)}</b></div><div>పని సమయం (Work Time): <b>${durationText(duration(e.start,e.stop))}</b></div></div>`).join('')}
+function endDay(){const date=$('workDate').value||today();if(current.start||current.stop){if(current.start&&current.stop){entries.push({id:Date.now(),name:current.name,date,start:current.start,stop:current.stop});saveEntries();resetCurrent()}else{alert('ప్రస్తుత రైతు Start/Stop పూర్తి చేయండి లేదా నమోదు రద్దు చేయండి');return}}const list=entries.filter(e=>e.date===date);if(!list.length){alert('ఈ తేదీకి వివరాలు నమోదు కాలేదు');return}const total=list.reduce((s,e)=>s+duration(e.start,e.stop),0);$('farmerCount').textContent=list.length;$('totalHours').textContent=durationText(total);$('daySummary').style.display='block';$('downloadPdfBtn').style.display='block';buildReport(date,list);dayEnded=true}
+function resetDay(){const date=$('workDate').value||today();if(!confirm('ఈ తేదీకి సంబంధించిన Time Calculator వివరాలన్నీ తొలగించాలా?'))return;entries=entries.filter(e=>e.date!==date);saveEntries();resetCurrent();renderEntries();$('daySummary').style.display='none';$('downloadPdfBtn').style.display='none';$('printReport').innerHTML='';dayEnded=false}
+function escapeHTML(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function buildReport(date,list){const total=list.reduce((s,e)=>s+duration(e.start,e.stop),0);$('printReport').innerHTML=`<div style="font-family:Arial,sans-serif;color:#111;padding:18px"><h2 style="text-align:center;color:#15803d;margin:0">🌾 Mana Rythu Calculator</h2><h3 style="text-align:center;margin:8px 0 2px">Daily Work Report</h3><div style="text-align:center">రోజువారీ పని నివేదిక</div><hr style="margin:12px 0"><p><b>Date:</b> ${dateLabel(date)}</p><hr><table style="width:100%;border-collapse:collapse" border="1" cellpadding="7"><thead><tr>${[['S.No.','క్రమ సంఖ్య'],['Farmer Name','రైతు పేరు'],['Start Time','ప్రారంభం'],['Stop Time','ముగింపు'],['Total Time','పని సమయం']].map(a=>`<th>${a[0]}<br>${a[1]}</th>`).join('')}</tr></thead><tbody>${list.map((e,i)=>`<tr><td>${i+1}</td><td>${escapeHTML(e.name)}</td><td>${formatTime(e.start)}</td><td>${formatTime(e.stop)}</td><td>${durationText(duration(e.start,e.stop))}</td></tr>`).join('')}</tbody></table><hr><div style="margin-top:12px"><b>Total Farmers: ${list.length}</b><div style="font-size:12px;color:#64748b">మొత్తం రైతులు</div></div><div style="margin-top:12px"><b>Total Time: ${durationText(total)}</b><div style="font-size:12px;color:#64748b">మొత్తం పని సమయం</div></div></div>`}
+function printReport(){if($('downloadPdfBtn').style.display==='none'){alert('ముందుగా End Day నొక్కండి');return}window.print()}
+$('workDate').value=today();$('noteDate').value=today();$('workDate').addEventListener('change',()=>{resetCurrent();$('daySummary').style.display='none';$('downloadPdfBtn').style.display='none';renderEntries()});
+function calculateManual(){const h=Number($('manualHours').value||0),m=Number($('manualMinutes').value||0),rate=Number($('hourRate').value||0);if(m>59||h<0||m<0||rate<0||(!h&&!m)||$('manualHours').value===''&&$('manualMinutes').value===''){alert('సరైన సమయం నమోదు చేయండి');return}const mins=h*60+m;$('manualDuration').textContent=durationText(mins);$('manualTotal').textContent=money(mins/60*rate);$('manualResult').style.display='block'}
+function calculateInterest(){const p=Number($('principal').value),r=Number($('interestRate').value),from=$('loanDate').value,to=$('paymentDate').value;if(!p||p<0||r<0||!from||!to){alert('అన్ని వివరాలు నమోదు చేయండి');return}const a=new Date(from+'T12:00:00'),b=new Date(to+'T12:00:00');if(b<a){alert('చెల్లింపు తేదీ ముందుగా ఉండకూడదు');return}let y=b.getFullYear()-a.getFullYear(),mo=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();if(d<0){mo--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(mo<0){y--;mo+=12}const months=y*12+mo,interest=p*(r/100)*(months+d/30);$('interestDuration').textContent=y+' సంవత్సరాలు, '+mo+' నెలలు, '+d+' రోజులు';$('principalOut').textContent=money(p);$('interestOut').textContent=money(interest);$('grandInterest').textContent=money(p+interest);$('interestResult').style.display='block'}
+function calculateCrop(){const bags=Number($('bagCount').value),weight=Number($('bagWeight').value),price=Number($('quintalPrice').value);if(bags<=0||weight<=0||price<0||$('bagCount').value===''||$('bagWeight').value===''||$('quintalPrice').value===''){alert('సరైన వివరాలు నమోదు చేయండి');return}const q=bags*weight/100,amount=q*price;$('quintalsOut').textContent=q.toLocaleString('en-IN',{maximumFractionDigits:3})+' క్వింటాళ్లు / Quintals';$('cropAmountOut').textContent=money(amount);$('cropResult').style.display='block'}
+$('notePhoto').addEventListener('change',function(){const file=this.files[0];if(!file){photoData='';$('photoPreview').style.display='none';return}if(!file.type.startsWith('image/')){alert('ఫోటో ఫైల్ మాత్రమే ఎంచుకోండి');return}const reader=new FileReader();reader.onload=e=>{const img=new Image();img.onload=()=>{const max=1000,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);photoData=canvas.toDataURL('image/jpeg',.75);$('photoPreview').src=photoData;$('photoPreview').style.display='block'};img.src=e.target.result};reader.readAsDataURL(file)});
+function saveNote(){const title=$('noteTitle').value.trim(),desc=$('noteDescription').value.trim();if(!title&&!desc){alert('శీర్షిక లేదా వివరాలు నమోదు చేయండి');return}const id=$('noteId').value,old=notes.find(n=>String(n.id)===id),note={id:id?Number(id):Date.now(),title,date:$('noteDate').value||today(),desc,photo:photoData||(old?old.photo:'')};if(id)notes=notes.map(n=>n.id===Number(id)?note:n);else notes.unshift(note);try{localStorage.setItem('mr_notes',JSON.stringify(notes))}catch(e){alert('ఫోటో లేదా నోట్స్ ఎక్కువగా ఉన్నాయి. చిన్న ఫోటోతో ప్రయత్నించండి.');return}clearNoteForm();renderNotes();alert('నోట్ సేవ్ అయింది')}
+function renderNotes(){if(!notes.length){$('notesList').textContent='ఇంకా నోట్స్ లేవు (No notes yet)';return}$('notesList').innerHTML=notes.map(n=>`<div class="note"><b>${escapeHTML(n.title||'శీర్షిక లేదు')}</b><div class="muted">${dateLabel(n.date)}</div><p>${escapeHTML(n.desc||'').replace(/\n/g,'<br>')}</p>${n.photo?`<img src="${n.photo}" alt="Note photo">`:''}<div class="row no-print"><button class="btn light" onclick="editNote(${n.id})">Edit</button><button class="btn red" onclick="deleteNote(${n.id})">Delete</button></div></div>`).join('')}
+function editNote(id){const n=notes.find(x=>x.id===id);if(!n)return;$('noteId').value=n.id;$('noteTitle').value=n.title;$('noteDate').value=n.date;$('noteDescription').value=n.desc;photoData=n.photo||'';if(photoData){$('photoPreview').src=photoData;$('photoPreview').style.display='block'}else $('photoPreview').style.display='none';window.scrollTo({top:0,behavior:'smooth'})}
+function deleteNote(id){if(!confirm('ఈ నోట్ తొలగించాలా?'))return;notes=notes.filter(n=>n.id!==id);localStorage.setItem('mr_notes',JSON.stringify(notes));renderNotes()}
+function clearNoteForm(){$('noteId').value='';$('noteTitle').value='';$('noteDate').value=today();$('noteDescription').value='';$('notePhoto').value='';photoData='';$('photoPreview').src='';$('photoPreview').style.display='none'}
+renderEntries();renderNotes();
+</script></body><script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js");
+}
+</script></html>
